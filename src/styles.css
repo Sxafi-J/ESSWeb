@@ -1,0 +1,175 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Easy Sourcing Solution (ESS) design system.
+ * Palette: deep forest green (primary), muted gold (accent),
+ * warm ivory (background), dark charcoal (text).
+ * Type: Cormorant Garamond (display serif) + Plus Jakarta Sans (body).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --shadow-soft: 0 1px 2px oklch(0.25 0.03 150 / 0.04), 0 12px 32px -18px oklch(0.25 0.03 150 / 0.25);
+  --shadow-lift: 0 2px 4px oklch(0.25 0.03 150 / 0.05), 0 28px 60px -28px oklch(0.25 0.03 150 / 0.35);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --background: oklch(0.977 0.008 88);
+  --foreground: oklch(0.248 0.011 70);
+
+  --card: oklch(0.995 0.004 88);
+  --card-foreground: oklch(0.248 0.011 70);
+  --popover: oklch(0.995 0.004 88);
+  --popover-foreground: oklch(0.248 0.011 70);
+
+  --primary: oklch(0.322 0.057 157);
+  --primary-foreground: oklch(0.977 0.008 88);
+  --primary-deep: oklch(0.243 0.048 157);
+  --primary-soft: oklch(0.45 0.05 157);
+
+  --secondary: oklch(0.945 0.012 88);
+  --secondary-foreground: oklch(0.322 0.057 157);
+
+  --muted: oklch(0.945 0.012 88);
+  --muted-foreground: oklch(0.505 0.014 75);
+
+  --accent: oklch(0.695 0.096 79);
+  --accent-foreground: oklch(0.22 0.03 70);
+  --accent-soft: oklch(0.86 0.048 84);
+
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.99 0.004 88);
+
+  --border: oklch(0.898 0.013 82);
+  --input: oklch(0.898 0.013 82);
+  --ring: oklch(0.322 0.057 157);
+
+  --gradient-hero: linear-gradient(
+    115deg,
+    oklch(0.243 0.048 157 / 0.94) 0%,
+    oklch(0.243 0.048 157 / 0.72) 45%,
+    oklch(0.243 0.048 157 / 0.25) 100%
+  );
+  --gradient-frame: linear-gradient(160deg, oklch(0.322 0.057 157), oklch(0.243 0.048 157));
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+}
+
+@utility container-ess {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 82rem;
+  padding-inline: 1.25rem;
+}
+
+@utility eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+@utility hero-overlay {
+  background-image: var(--gradient-hero);
+}
+
+@utility rule-gold {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  background-color: var(--color-accent);
+}
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
